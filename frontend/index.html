@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Voice Assistant Command Understanding System - Test and monitor voice command processing">
+    <title>Voice Assistant Command Understanding System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                    <h1>Voice Assistant NLU</h1>
+                </div>
+                <div class="header-status">
+                    <div class="status-indicator" id="statusIndicator">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Connecting...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Command Input Section -->
+            <section class="command-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Test Voice Command</h2>
+                        <p class="card-subtitle">Enter or speak a command to test the NLU system</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <textarea 
+                                id="commandInput" 
+                                class="command-input" 
+                                placeholder="Enter command (e.g., 'what's in front of me', 'call mom', 'read the screen')"
+                                rows="3"
+                                aria-label="Command input"
+                            ></textarea>
+                            <div class="input-actions">
+                                <button id="voiceBtn" class="btn btn-secondary" aria-label="Voice input">
+                                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                    </svg>
+                                    Voice Input
+                                </button>
+                                <button id="processBtn" class="btn btn-primary" aria-label="Process command">
+                                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                                    </svg>
+                                    Process Command
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quick Examples -->
+                        <div class="quick-examples">
+                            <span class="examples-label">Quick examples:</span>
+                            <button class="example-chip" data-command="what's in front of me">Object Detection</button>
+                            <button class="example-chip" data-command="read the text on the screen">Read Text</button>
+                            <button class="example-chip" data-command="call mom">Call Contact</button>
+                            <button class="example-chip" data-command="remember this is John">Add Face</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Processing Result</h2>
+                        <button id="clearResultBtn" class="btn btn-text" aria-label="Clear result">Clear</button>
+                    </div>
+                    <div class="card-body">
+                        <!-- Intent Display -->
+                        <div class="result-group">
+                            <label class="result-label">Detected Intent</label>
+                            <div class="intent-display">
+                                <span class="intent-badge" id="intentBadge">unknown</span>
+                                <span class="confidence-score" id="confidenceScore">0%</span>
+                            </div>
+                        </div>
+
+                        <!-- Normalized Text -->
+                        <div class="result-group">
+                            <label class="result-label">Normalized Text</label>
+                            <div class="result-value" id="normalizedText">-</div>
+                        </div>
+
+                        <!-- Extracted Slots -->
+                        <div class="result-group">
+                            <label class="result-label">Extracted Slots</label>
+                            <div class="slots-container" id="slotsContainer">
+                                <p class="empty-state">No slots extracted</p>
+                            </div>
+                        </div>
+
+                        <!-- Action Result -->
+                        <div class="result-group" id="actionResultGroup" style="display: none;">
+                            <label class="result-label">Action Result</label>
+                            <div class="action-result" id="actionResult"></div>
+                        </div>
+
+                        <!-- Processing Time -->
+                        <div class="result-group">
+                            <label class="result-label">Processing Time</label>
+                            <div class="result-value" id="processingTime">-</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Two Column Layout for Stats and History -->
+            <div class="grid-2">
+                <!-- Statistics Section -->
+                <section class="stats-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>System Statistics</h2>
+                            <button id="refreshStatsBtn" class="btn btn-text" aria-label="Refresh statistics">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="23 4 23 10 17 10"></polyline>
+                                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                                </svg>
+                                Refresh
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <div class="stat-value" id="totalCommands">0</div>
+                                    <div class="stat-label">Total Commands</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="successRate">0%</div>
+                                    <div class="stat-label">Success Rate</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="avgTime">0ms</div>
+                                    <div class="stat-label">Avg Time</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="uptime">-</div>
+                                    <div class="stat-label">Uptime</div>
+                                </div>
+                            </div>
+
+                            <!-- Intent Distribution -->
+                            <div class="intent-distribution" id="intentDistribution">
+                                <h3 class="distribution-title">Intent Distribution</h3>
+                                <div class="distribution-bars" id="distributionBars">
+                                    <p class="empty-state">No data yet</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Command History Section -->
+                <section class="history-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Command History</h2>
+                            <button id="clearHistoryBtn" class="btn btn-text" aria-label="Clear history">Clear</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="history-list" id="historyList">
+                                <p class="empty-state">No commands processed yet</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Available Intents Section -->
+            <section class="intents-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Available Intents</h2>
+                        <p class="card-subtitle">Supported voice commands and their capabilities</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="intents-grid" id="intentsGrid">
+                            <div class="loading-spinner">Loading intents...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Voice Assistant Command Understanding System v1.0.0</p>
+            <p>Production-grade NLU for blind-assistant applications</p>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner-large">
+            <div class="spinner"></div>
+            <p>Processing command...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

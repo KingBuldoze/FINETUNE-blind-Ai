@@ -1,0 +1,74 @@
+{
+  "training_data": [
+    {
+      "text": "what's in front of me",
+      "intent": "object_detect",
+      "slots": {
+        "object_type": null,
+        "direction": "front"
+      }
+    },
+    {
+      "text": "detect a chair on the left",
+      "intent": "object_detect",
+      "slots": {
+        "object_type": "chair",
+        "direction": "left"
+      }
+    },
+    {
+      "text": "read the text on the screen",
+      "intent": "read_text",
+      "slots": {
+        "text_source": "screen",
+        "language": null
+      }
+    },
+    {
+      "text": "read this document in spanish",
+      "intent": "read_text",
+      "slots": {
+        "text_source": "document",
+        "language": "spanish"
+      }
+    },
+    {
+      "text": "call mom",
+      "intent": "call_contact",
+      "slots": {
+        "contact_name": "mom",
+        "contact_type": null
+      }
+    },
+    {
+      "text": "phone john on mobile",
+      "intent": "call_contact",
+      "slots": {
+        "contact_name": "john",
+        "contact_type": "mobile"
+      }
+    },
+    {
+      "text": "remember this is sarah",
+      "intent": "add_face",
+      "slots": {
+        "person_name": "sarah",
+        "relationship": null
+      }
+    },
+    {
+      "text": "add mike as a friend",
+      "intent": "add_face",
+      "slots": {
+        "person_name": "mike",
+        "relationship": "friend"
+      }
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "description": "Sample training data for Voice Assistant NLU system",
+    "total_examples": 8,
+    "intents": ["object_detect", "read_text", "call_contact", "add_face"]
+  }
+}
